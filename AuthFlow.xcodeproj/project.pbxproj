@@ -1,0 +1,586 @@
+// !$*UTF8*$!
+{
+	"archiveVersion" = 1;
+	"classes" = {
+	};
+	"objectVersion" = 56;
+	"objects" = {
+		"D0DBF83FA16563D87C7EA99D" = {
+			"isa" = "PBXFileReference";
+			"path" = "AuthFlow/AuthFlowApp.swift";
+			"sourceTree" = "<group>";
+			"lastKnownFileType" = "sourcecode.swift";
+		};
+		"2321303D61D68ACB097A3CE7" = {
+			"isa" = "PBXFileReference";
+			"path" = "AuthFlow/Core/AuthDomain.swift";
+			"sourceTree" = "<group>";
+			"lastKnownFileType" = "sourcecode.swift";
+		};
+		"E082C09B0522868EBBCE0DEE" = {
+			"isa" = "PBXFileReference";
+			"path" = "AuthFlow/Core/AuthSession.swift";
+			"sourceTree" = "<group>";
+			"lastKnownFileType" = "sourcecode.swift";
+		};
+		"F89D6C8021E3829876476B48" = {
+			"isa" = "PBXFileReference";
+			"path" = "AuthFlow/UI/AuthScreen.swift";
+			"sourceTree" = "<group>";
+			"lastKnownFileType" = "sourcecode.swift";
+		};
+		"844719344F643477543201A9" = {
+			"isa" = "PBXFileReference";
+			"path" = "AuthFlow/UI/SecureCodeField.swift";
+			"sourceTree" = "<group>";
+			"lastKnownFileType" = "sourcecode.swift";
+		};
+		"E878FE04FA251F3C28F3D931" = {
+			"isa" = "PBXFileReference";
+			"path" = "AuthFlow/Resources/Assets.xcassets";
+			"sourceTree" = "<group>";
+			"lastKnownFileType" = "folder.assetcatalog";
+		};
+		"E75F8DB772AAEE406BDCB076" = {
+			"isa" = "PBXFileReference";
+			"path" = "AuthFlow/Resources/PrivacyInfo.xcprivacy";
+			"sourceTree" = "<group>";
+			"lastKnownFileType" = "text.xml";
+		};
+		"FE94A10042C02DA9316687F5" = {
+			"isa" = "PBXFileReference";
+			"path" = "Tests/Unit/AuthSessionTests.swift";
+			"sourceTree" = "<group>";
+			"lastKnownFileType" = "sourcecode.swift";
+		};
+		"FA9A03AADFBC2AC5F3EAE4D2" = {
+			"isa" = "PBXFileReference";
+			"path" = "Tests/UI/AuthFlowUITests.swift";
+			"sourceTree" = "<group>";
+			"lastKnownFileType" = "sourcecode.swift";
+		};
+		"13BC4E3E1AC3EF656B2C30AA" = {
+			"isa" = "PBXFileReference";
+			"explicitFileType" = "wrapper.application";
+			"path" = "AuthFlow.app";
+			"includeInIndex" = 0;
+			"sourceTree" = "BUILT_PRODUCTS_DIR";
+		};
+		"56157EBE940FBC422DD6D567" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "D0DBF83FA16563D87C7EA99D";
+		};
+		"99CD435B0F76CD253D18BC00" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "2321303D61D68ACB097A3CE7";
+		};
+		"F1DA4BC0B935BA8ECFFE84F6" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "E082C09B0522868EBBCE0DEE";
+		};
+		"E1F8903E098EAE5CBF0E482F" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "F89D6C8021E3829876476B48";
+		};
+		"23C3674DCB9C84C2E974E8EC" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "844719344F643477543201A9";
+		};
+		"E3DF5B900D11FAC2722B7971" = {
+			"isa" = "PBXSourcesBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = (
+				"56157EBE940FBC422DD6D567",
+				"99CD435B0F76CD253D18BC00",
+				"F1DA4BC0B935BA8ECFFE84F6",
+				"E1F8903E098EAE5CBF0E482F",
+				"23C3674DCB9C84C2E974E8EC",
+			);
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"6DAAA44BFB58D7C76A156705" = {
+			"isa" = "PBXFrameworksBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = (
+			);
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"04A7FB52B7C453ED8B160E22" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "E878FE04FA251F3C28F3D931";
+		};
+		"7A941BDA4009C06FB6BEE0D1" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "E75F8DB772AAEE406BDCB076";
+		};
+		"A94795CC44D1D0DF163B1358" = {
+			"isa" = "PBXResourcesBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = (
+				"04A7FB52B7C453ED8B160E22",
+				"7A941BDA4009C06FB6BEE0D1",
+			);
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"907F48F0FF573B4C735A77AD" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Debug";
+			"buildSettings" = {
+				"SWIFT_VERSION" = "6.0";
+				"SWIFT_STRICT_CONCURRENCY" = "complete";
+				"SDKROOT" = "iphoneos";
+				"SUPPORTED_PLATFORMS" = "iphoneos iphonesimulator";
+				"IPHONEOS_DEPLOYMENT_TARGET" = "17.0";
+				"TARGETED_DEVICE_FAMILY" = "1,2";
+				"CODE_SIGN_STYLE" = "Automatic";
+				"MARKETING_VERSION" = "1.0";
+				"CURRENT_PROJECT_VERSION" = "1";
+				"GENERATE_INFOPLIST_FILE" = "YES";
+				"CLANG_ENABLE_MODULES" = "YES";
+				"ENABLE_USER_SCRIPT_SANDBOXING" = "YES";
+				"PRODUCT_NAME" = "AuthFlow";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "com.surfahub.authflow";
+				"ASSETCATALOG_COMPILER_APPICON_NAME" = "AppIcon";
+				"INFOPLIST_KEY_CFBundleDisplayName" = "AuthFlow";
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation" = "YES";
+				"INFOPLIST_KEY_UILaunchScreen_Generation" = "YES";
+				"INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone" = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				"INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad" = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				"SKIP_INSTALL" = "NO";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
+				"SWIFT_ACTIVE_COMPILATION_CONDITIONS" = "DEBUG";
+				"ENABLE_TESTABILITY" = "YES";
+				"ONLY_ACTIVE_ARCH" = "YES";
+				"DEBUG_INFORMATION_FORMAT" = "dwarf";
+			};
+		};
+		"C6774BD9F40105CC0D9AD44C" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Release";
+			"buildSettings" = {
+				"SWIFT_VERSION" = "6.0";
+				"SWIFT_STRICT_CONCURRENCY" = "complete";
+				"SDKROOT" = "iphoneos";
+				"SUPPORTED_PLATFORMS" = "iphoneos iphonesimulator";
+				"IPHONEOS_DEPLOYMENT_TARGET" = "17.0";
+				"TARGETED_DEVICE_FAMILY" = "1,2";
+				"CODE_SIGN_STYLE" = "Automatic";
+				"MARKETING_VERSION" = "1.0";
+				"CURRENT_PROJECT_VERSION" = "1";
+				"GENERATE_INFOPLIST_FILE" = "YES";
+				"CLANG_ENABLE_MODULES" = "YES";
+				"ENABLE_USER_SCRIPT_SANDBOXING" = "YES";
+				"PRODUCT_NAME" = "AuthFlow";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "com.surfahub.authflow";
+				"ASSETCATALOG_COMPILER_APPICON_NAME" = "AppIcon";
+				"INFOPLIST_KEY_CFBundleDisplayName" = "AuthFlow";
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation" = "YES";
+				"INFOPLIST_KEY_UILaunchScreen_Generation" = "YES";
+				"INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone" = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				"INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad" = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				"SKIP_INSTALL" = "NO";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-O";
+				"DEBUG_INFORMATION_FORMAT" = "dwarf-with-dsym";
+			};
+		};
+		"E5B91419F3F8BF8042B9F744" = {
+			"isa" = "XCConfigurationList";
+			"buildConfigurations" = (
+				"907F48F0FF573B4C735A77AD",
+				"C6774BD9F40105CC0D9AD44C",
+			);
+			"defaultConfigurationName" = "Release";
+			"defaultConfigurationIsVisible" = 0;
+		};
+		"19173B556EC30E01BB15259B" = {
+			"isa" = "PBXNativeTarget";
+			"name" = "AuthFlow";
+			"productName" = "AuthFlow";
+			"productType" = "com.apple.product-type.application";
+			"productReference" = "13BC4E3E1AC3EF656B2C30AA";
+			"buildConfigurationList" = "E5B91419F3F8BF8042B9F744";
+			"buildPhases" = (
+				"E3DF5B900D11FAC2722B7971",
+				"6DAAA44BFB58D7C76A156705",
+				"A94795CC44D1D0DF163B1358",
+			);
+			"buildRules" = (
+			);
+			"dependencies" = (
+			);
+		};
+		"436B11A1FF32525F1A0EA9B6" = {
+			"isa" = "PBXFileReference";
+			"explicitFileType" = "wrapper.cfbundle";
+			"path" = "AuthFlowTests.xctest";
+			"includeInIndex" = 0;
+			"sourceTree" = "BUILT_PRODUCTS_DIR";
+		};
+		"3CB6A536B0F655DDB2A4BC6F" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "FE94A10042C02DA9316687F5";
+		};
+		"556238C168259ADE366DCA45" = {
+			"isa" = "PBXSourcesBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = (
+				"3CB6A536B0F655DDB2A4BC6F",
+			);
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"734DE71D7CE7274E016C4EEC" = {
+			"isa" = "PBXFrameworksBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = (
+			);
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"49A15D9417F6EFDB0FEE2F6C" = {
+			"isa" = "PBXResourcesBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = (
+			);
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"9E3FD58C288BD036CDE94374" = {
+			"isa" = "PBXContainerItemProxy";
+			"containerPortal" = "244210E48437B6556980A702";
+			"proxyType" = 1;
+			"remoteGlobalIDString" = "19173B556EC30E01BB15259B";
+			"remoteInfo" = "AuthFlow";
+		};
+		"3D0BF342C84CBF5007075785" = {
+			"isa" = "PBXTargetDependency";
+			"target" = "19173B556EC30E01BB15259B";
+			"targetProxy" = "9E3FD58C288BD036CDE94374";
+		};
+		"85E188FB2371A39D63FD1E47" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Debug";
+			"buildSettings" = {
+				"SWIFT_VERSION" = "6.0";
+				"SWIFT_STRICT_CONCURRENCY" = "complete";
+				"SDKROOT" = "iphoneos";
+				"SUPPORTED_PLATFORMS" = "iphoneos iphonesimulator";
+				"IPHONEOS_DEPLOYMENT_TARGET" = "17.0";
+				"TARGETED_DEVICE_FAMILY" = "1,2";
+				"CODE_SIGN_STYLE" = "Automatic";
+				"MARKETING_VERSION" = "1.0";
+				"CURRENT_PROJECT_VERSION" = "1";
+				"GENERATE_INFOPLIST_FILE" = "YES";
+				"CLANG_ENABLE_MODULES" = "YES";
+				"ENABLE_USER_SCRIPT_SANDBOXING" = "YES";
+				"PRODUCT_NAME" = "AuthFlowTests";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "com.surfahub.authflow.tests";
+				"TEST_HOST" = "$(BUILT_PRODUCTS_DIR)/AuthFlow.app/AuthFlow";
+				"BUNDLE_LOADER" = "$(TEST_HOST)";
+				"LD_RUNPATH_SEARCH_PATHS" = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				"SKIP_INSTALL" = "YES";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
+				"SWIFT_ACTIVE_COMPILATION_CONDITIONS" = "DEBUG";
+				"ENABLE_TESTABILITY" = "YES";
+				"ONLY_ACTIVE_ARCH" = "YES";
+				"DEBUG_INFORMATION_FORMAT" = "dwarf";
+			};
+		};
+		"7CD1223603227ADDF2559AFE" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Release";
+			"buildSettings" = {
+				"SWIFT_VERSION" = "6.0";
+				"SWIFT_STRICT_CONCURRENCY" = "complete";
+				"SDKROOT" = "iphoneos";
+				"SUPPORTED_PLATFORMS" = "iphoneos iphonesimulator";
+				"IPHONEOS_DEPLOYMENT_TARGET" = "17.0";
+				"TARGETED_DEVICE_FAMILY" = "1,2";
+				"CODE_SIGN_STYLE" = "Automatic";
+				"MARKETING_VERSION" = "1.0";
+				"CURRENT_PROJECT_VERSION" = "1";
+				"GENERATE_INFOPLIST_FILE" = "YES";
+				"CLANG_ENABLE_MODULES" = "YES";
+				"ENABLE_USER_SCRIPT_SANDBOXING" = "YES";
+				"PRODUCT_NAME" = "AuthFlowTests";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "com.surfahub.authflow.tests";
+				"TEST_HOST" = "$(BUILT_PRODUCTS_DIR)/AuthFlow.app/AuthFlow";
+				"BUNDLE_LOADER" = "$(TEST_HOST)";
+				"LD_RUNPATH_SEARCH_PATHS" = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				"SKIP_INSTALL" = "YES";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-O";
+				"DEBUG_INFORMATION_FORMAT" = "dwarf-with-dsym";
+			};
+		};
+		"62F2043289EADA38DE64B3C1" = {
+			"isa" = "XCConfigurationList";
+			"buildConfigurations" = (
+				"85E188FB2371A39D63FD1E47",
+				"7CD1223603227ADDF2559AFE",
+			);
+			"defaultConfigurationName" = "Release";
+			"defaultConfigurationIsVisible" = 0;
+		};
+		"B04DB501F9D0474558A5B268" = {
+			"isa" = "PBXNativeTarget";
+			"name" = "AuthFlowTests";
+			"productName" = "AuthFlowTests";
+			"productType" = "com.apple.product-type.bundle.unit-test";
+			"productReference" = "436B11A1FF32525F1A0EA9B6";
+			"buildConfigurationList" = "62F2043289EADA38DE64B3C1";
+			"buildPhases" = (
+				"556238C168259ADE366DCA45",
+				"734DE71D7CE7274E016C4EEC",
+				"49A15D9417F6EFDB0FEE2F6C",
+			);
+			"buildRules" = (
+			);
+			"dependencies" = (
+				"3D0BF342C84CBF5007075785",
+			);
+		};
+		"5CFDE664D3CBA5AE23FAB25F" = {
+			"isa" = "PBXFileReference";
+			"explicitFileType" = "wrapper.cfbundle";
+			"path" = "AuthFlowUITests.xctest";
+			"includeInIndex" = 0;
+			"sourceTree" = "BUILT_PRODUCTS_DIR";
+		};
+		"B23A6BDD037D18FCCD9CD228" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "FA9A03AADFBC2AC5F3EAE4D2";
+		};
+		"A565EDF9719E779B0201E64D" = {
+			"isa" = "PBXSourcesBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = (
+				"B23A6BDD037D18FCCD9CD228",
+			);
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"580EB3FCB6A1914F5506CF19" = {
+			"isa" = "PBXFrameworksBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = (
+			);
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"9382F809F339E74493EB89F0" = {
+			"isa" = "PBXResourcesBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = (
+			);
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"2E3F712CADBE8790B4F0BD86" = {
+			"isa" = "PBXContainerItemProxy";
+			"containerPortal" = "244210E48437B6556980A702";
+			"proxyType" = 1;
+			"remoteGlobalIDString" = "19173B556EC30E01BB15259B";
+			"remoteInfo" = "AuthFlow";
+		};
+		"BBBEF82509678C6CE6A90899" = {
+			"isa" = "PBXTargetDependency";
+			"target" = "19173B556EC30E01BB15259B";
+			"targetProxy" = "2E3F712CADBE8790B4F0BD86";
+		};
+		"86B8CBEF86190A50143B1F63" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Debug";
+			"buildSettings" = {
+				"SWIFT_VERSION" = "6.0";
+				"SWIFT_STRICT_CONCURRENCY" = "complete";
+				"SDKROOT" = "iphoneos";
+				"SUPPORTED_PLATFORMS" = "iphoneos iphonesimulator";
+				"IPHONEOS_DEPLOYMENT_TARGET" = "17.0";
+				"TARGETED_DEVICE_FAMILY" = "1,2";
+				"CODE_SIGN_STYLE" = "Automatic";
+				"MARKETING_VERSION" = "1.0";
+				"CURRENT_PROJECT_VERSION" = "1";
+				"GENERATE_INFOPLIST_FILE" = "YES";
+				"CLANG_ENABLE_MODULES" = "YES";
+				"ENABLE_USER_SCRIPT_SANDBOXING" = "YES";
+				"PRODUCT_NAME" = "AuthFlowUITests";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "com.surfahub.authflow.uitests";
+				"TEST_TARGET_NAME" = "AuthFlow";
+				"SKIP_INSTALL" = "YES";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
+				"SWIFT_ACTIVE_COMPILATION_CONDITIONS" = "DEBUG";
+				"ENABLE_TESTABILITY" = "YES";
+				"ONLY_ACTIVE_ARCH" = "YES";
+				"DEBUG_INFORMATION_FORMAT" = "dwarf";
+			};
+		};
+		"EC69B71A01FC1A688E5B35B3" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Release";
+			"buildSettings" = {
+				"SWIFT_VERSION" = "6.0";
+				"SWIFT_STRICT_CONCURRENCY" = "complete";
+				"SDKROOT" = "iphoneos";
+				"SUPPORTED_PLATFORMS" = "iphoneos iphonesimulator";
+				"IPHONEOS_DEPLOYMENT_TARGET" = "17.0";
+				"TARGETED_DEVICE_FAMILY" = "1,2";
+				"CODE_SIGN_STYLE" = "Automatic";
+				"MARKETING_VERSION" = "1.0";
+				"CURRENT_PROJECT_VERSION" = "1";
+				"GENERATE_INFOPLIST_FILE" = "YES";
+				"CLANG_ENABLE_MODULES" = "YES";
+				"ENABLE_USER_SCRIPT_SANDBOXING" = "YES";
+				"PRODUCT_NAME" = "AuthFlowUITests";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "com.surfahub.authflow.uitests";
+				"TEST_TARGET_NAME" = "AuthFlow";
+				"SKIP_INSTALL" = "YES";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-O";
+				"DEBUG_INFORMATION_FORMAT" = "dwarf-with-dsym";
+			};
+		};
+		"B2F948391E9849D988080248" = {
+			"isa" = "XCConfigurationList";
+			"buildConfigurations" = (
+				"86B8CBEF86190A50143B1F63",
+				"EC69B71A01FC1A688E5B35B3",
+			);
+			"defaultConfigurationName" = "Release";
+			"defaultConfigurationIsVisible" = 0;
+		};
+		"82D0F9E4E9148200BED1F76E" = {
+			"isa" = "PBXNativeTarget";
+			"name" = "AuthFlowUITests";
+			"productName" = "AuthFlowUITests";
+			"productType" = "com.apple.product-type.bundle.ui-testing";
+			"productReference" = "5CFDE664D3CBA5AE23FAB25F";
+			"buildConfigurationList" = "B2F948391E9849D988080248";
+			"buildPhases" = (
+				"A565EDF9719E779B0201E64D",
+				"580EB3FCB6A1914F5506CF19",
+				"9382F809F339E74493EB89F0",
+			);
+			"buildRules" = (
+			);
+			"dependencies" = (
+				"BBBEF82509678C6CE6A90899",
+			);
+		};
+		"0A3E27B8CA818264D75C8D81" = {
+			"isa" = "PBXGroup";
+			"name" = "Products";
+			"children" = (
+				"13BC4E3E1AC3EF656B2C30AA",
+				"436B11A1FF32525F1A0EA9B6",
+				"5CFDE664D3CBA5AE23FAB25F",
+			);
+			"sourceTree" = "<group>";
+		};
+		"A0282CDBEE91B0AC00351D03" = {
+			"isa" = "PBXGroup";
+			"children" = (
+				"D0DBF83FA16563D87C7EA99D",
+				"2321303D61D68ACB097A3CE7",
+				"E082C09B0522868EBBCE0DEE",
+				"F89D6C8021E3829876476B48",
+				"844719344F643477543201A9",
+				"E878FE04FA251F3C28F3D931",
+				"E75F8DB772AAEE406BDCB076",
+				"FE94A10042C02DA9316687F5",
+				"FA9A03AADFBC2AC5F3EAE4D2",
+				"0A3E27B8CA818264D75C8D81",
+			);
+			"sourceTree" = "<group>";
+		};
+		"73EBF6644258C120893E685D" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Debug";
+			"buildSettings" = {
+				"SWIFT_VERSION" = "6.0";
+				"SWIFT_STRICT_CONCURRENCY" = "complete";
+				"SDKROOT" = "iphoneos";
+				"SUPPORTED_PLATFORMS" = "iphoneos iphonesimulator";
+				"IPHONEOS_DEPLOYMENT_TARGET" = "17.0";
+				"TARGETED_DEVICE_FAMILY" = "1,2";
+				"CODE_SIGN_STYLE" = "Automatic";
+				"MARKETING_VERSION" = "1.0";
+				"CURRENT_PROJECT_VERSION" = "1";
+				"GENERATE_INFOPLIST_FILE" = "YES";
+				"CLANG_ENABLE_MODULES" = "YES";
+				"ENABLE_USER_SCRIPT_SANDBOXING" = "YES";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
+				"SWIFT_ACTIVE_COMPILATION_CONDITIONS" = "DEBUG";
+				"ENABLE_TESTABILITY" = "YES";
+				"ONLY_ACTIVE_ARCH" = "YES";
+				"DEBUG_INFORMATION_FORMAT" = "dwarf";
+			};
+		};
+		"0B0C687DF8B6B8DC790B519C" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Release";
+			"buildSettings" = {
+				"SWIFT_VERSION" = "6.0";
+				"SWIFT_STRICT_CONCURRENCY" = "complete";
+				"SDKROOT" = "iphoneos";
+				"SUPPORTED_PLATFORMS" = "iphoneos iphonesimulator";
+				"IPHONEOS_DEPLOYMENT_TARGET" = "17.0";
+				"TARGETED_DEVICE_FAMILY" = "1,2";
+				"CODE_SIGN_STYLE" = "Automatic";
+				"MARKETING_VERSION" = "1.0";
+				"CURRENT_PROJECT_VERSION" = "1";
+				"GENERATE_INFOPLIST_FILE" = "YES";
+				"CLANG_ENABLE_MODULES" = "YES";
+				"ENABLE_USER_SCRIPT_SANDBOXING" = "YES";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-O";
+				"DEBUG_INFORMATION_FORMAT" = "dwarf-with-dsym";
+			};
+		};
+		"3272F1BBB690DF71C98A5F04" = {
+			"isa" = "XCConfigurationList";
+			"buildConfigurations" = (
+				"73EBF6644258C120893E685D",
+				"0B0C687DF8B6B8DC790B519C",
+			);
+			"defaultConfigurationName" = "Release";
+			"defaultConfigurationIsVisible" = 0;
+		};
+		"244210E48437B6556980A702" = {
+			"isa" = "PBXProject";
+			"attributes" = {
+				"LastSwiftUpdateCheck" = "2700";
+				"LastUpgradeCheck" = "2700";
+				"BuildIndependentTargetsInParallel" = "YES";
+				"TargetAttributes" = {
+					"19173B556EC30E01BB15259B" = {
+						"CreatedOnToolsVersion" = "27.0";
+					};
+					"B04DB501F9D0474558A5B268" = {
+						"TestTargetID" = "19173B556EC30E01BB15259B";
+					};
+					"82D0F9E4E9148200BED1F76E" = {
+						"TestTargetID" = "19173B556EC30E01BB15259B";
+					};
+				};
+			};
+			"buildConfigurationList" = "3272F1BBB690DF71C98A5F04";
+			"compatibilityVersion" = "Xcode 14.0";
+			"developmentRegion" = "en";
+			"hasScannedForEncodings" = 0;
+			"knownRegions" = (
+				"en",
+				"Base",
+			);
+			"mainGroup" = "A0282CDBEE91B0AC00351D03";
+			"productRefGroup" = "0A3E27B8CA818264D75C8D81";
+			"projectDirPath" = "";
+			"projectRoot" = "";
+			"targets" = (
+				"19173B556EC30E01BB15259B",
+				"B04DB501F9D0474558A5B268",
+				"82D0F9E4E9148200BED1F76E",
+			);
+		};
+	};
+	"rootObject" = "244210E48437B6556980A702";
+}

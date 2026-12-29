@@ -1,0 +1,14 @@
+.DS_Store
+.build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+*.xcresult
+*.xcarchive
+*.ipa
+*.mobileprovision
+*.p12
+*.pem
+.env
+GoogleService-Info.plist
+Pods/
