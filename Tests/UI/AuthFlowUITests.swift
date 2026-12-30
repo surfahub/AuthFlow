@@ -13,7 +13,7 @@ final class AuthFlowUITests: XCTestCase {
         XCTAssertTrue(app.secureTextFields["accessCode"].exists)
         XCTAssertNotEqual(app.secureTextFields["accessCode"].value as? String, "000000")
         app.buttons["Show demo code"].tap()
-        XCTAssertEqual(app.textFields["accessCode"].value as? String, "000000")
+        XCTAssertEqual(app.textFields["accessCode"].value as? String, "6 of 6 characters entered")
         app.buttons["Hide demo code"].tap()
         XCTAssertTrue(app.secureTextFields["accessCode"].exists)
         app.buttons["signIn"].tap()
@@ -41,6 +41,33 @@ final class AuthFlowUITests: XCTestCase {
         cancel.tap()
         XCTAssertTrue(app.buttons["signIn"].waitForExistence(timeout: 3))
         XCTAssertFalse(app.staticTexts["authenticatedHeading"].exists)
+    }
+
+    func testAccessibleInputAndWorkingState() {
+        let app = XCUIApplication()
+        app.launchEnvironment["AUTHFLOW_UI_TEST_SLOW"] = "1"
+        app.launch()
+        let field = app.secureTextFields["accessCode"]
+        XCTAssertTrue(field.exists)
+        XCTAssertEqual(field.label, "Demo access code")
+        XCTAssertEqual(field.value as? String, "0 of 6 characters entered")
+        app.buttons["fillDemo"].tap()
+        XCTAssertEqual(field.value as? String, "6 of 6 characters entered")
+        XCTAssertNotEqual(field.value as? String, "482619")
+        app.buttons["Show demo code"].tap()
+        let revealed = app.textFields["accessCode"]
+        XCTAssertTrue(revealed.exists)
+        XCTAssertEqual(revealed.label, "Demo access code")
+        XCTAssertEqual(revealed.value as? String, "6 of 6 characters entered")
+        app.buttons["Hide demo code"].tap()
+        XCTAssertTrue(field.exists)
+        app.buttons["signIn"].tap()
+        let working = app.descendants(matching: .any)["workingState"]
+        XCTAssertTrue(working.waitForExistence(timeout: 5))
+        XCTAssertEqual(working.label, "Signing in")
+        XCTAssertEqual(field.value as? String, "6 of 6 characters entered. Unavailable while signing in.")
+        app.buttons["cancelRequest"].tap()
+        XCTAssertTrue(app.buttons["signIn"].waitForExistence(timeout: 3))
     }
 
     private func capture(_ app: XCUIApplication, _ name: String) {

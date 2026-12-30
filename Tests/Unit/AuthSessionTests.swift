@@ -1,4 +1,6 @@
 import XCTest
+import SwiftUI
+import UIKit
 @testable import AuthFlow
 
 /// Intentionally ignores task cancellation. Tests decide exactly when each request
@@ -32,6 +34,44 @@ private actor ControlledAuthService: AuthService {
 
 @MainActor
 final class AuthSessionTests: XCTestCase {
+    func testNativeSecureFieldAccessibilityAndCoordinatorNeverExposeCodeAsValue() {
+        var code = ""
+        let binding = Binding(get: { code }, set: { code = $0 })
+        let hidden = SecureCodeField(code: binding, revealed: false, enabled: true)
+        let coordinator = hidden.makeCoordinator()
+        let field = hidden.makeField(coordinator: coordinator)
+        XCTAssertTrue(field.isSecureTextEntry)
+        XCTAssertTrue(field.adjustsFontForContentSizeCategory)
+        XCTAssertEqual(field.accessibilityLabel, "Demo access code")
+        XCTAssertEqual(field.accessibilityIdentifier, "accessCode")
+        XCTAssertEqual(field.accessibilityHint, "Enter the six-digit synthetic access code.")
+        XCTAssertEqual(field.accessibilityValue, "0 of 6 characters entered")
+
+        field.text = "482619"
+        field.sendActions(for: .editingChanged)
+        XCTAssertEqual(code, "482619")
+        XCTAssertEqual(field.accessibilityValue, "6 of 6 characters entered")
+        let revealed = SecureCodeField(code: binding, revealed: true, enabled: false)
+        revealed.configure(field, coordinator: coordinator)
+        XCTAssertFalse(field.isSecureTextEntry)
+        XCTAssertFalse(field.isEnabled)
+        XCTAssertEqual(field.text, "482619")
+        XCTAssertEqual(field.accessibilityValue, "6 of 6 characters entered. Unavailable while signing in.")
+
+        var replacement = "12"
+        let newBinding = Binding(get: { replacement }, set: { replacement = $0 })
+        let updated = SecureCodeField(code: newBinding, revealed: false, enabled: true)
+        updated.configure(field, coordinator: coordinator)
+        XCTAssertTrue(field.isSecureTextEntry)
+        XCTAssertTrue(field.isEnabled)
+        XCTAssertEqual(field.accessibilityValue, "2 of 6 characters entered")
+        field.text = "123"
+        field.sendActions(for: .editingChanged)
+        XCTAssertEqual(replacement, "123")
+        XCTAssertEqual(code, "482619")
+        XCTAssertEqual(field.accessibilityValue, "3 of 6 characters entered")
+    }
+
     func testValidationRejectsRealAddressAndMalformedCodeBeforeServiceCall() async {
         let service = ControlledAuthService()
         let session = AuthSession(service: service)

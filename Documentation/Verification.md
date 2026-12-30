@@ -37,3 +37,49 @@ Launch the actual app through its Xcode UI target. Verify initial signed-out scr
 ## Technical baseline (migration context)
 
 The prior dependency-backed workspace could not build locally: CocoaPods base configuration and framework input/output file lists were missing, and its iOS 12 deployment target was below Xcode 27's supported range. No dependency installation or service access was attempted. AuthFlow is a standalone newly implemented exercise; no previous implementation, configuration or assets are required to build it.
+
+
+## Native accessibility update — December 30, 2026
+
+All 23 local tracked blobs were confirmed byte-identical (Git blob IDs) to
+published baseline 22e1ca3a448458287607b5452a9c1c100f1311c5 before edits.
+Xcode 27.0, Apple Swift 6.4 toolchain, iPhone 18 Pro simulator / iOS 27.0.
+Build/test execution was low priority with two jobs and parallel testing
+disabled. No global accessibility setting was changed.
+
+**Final** Debug generic arm64 iOS simulator build-for-testing succeeded.
+Actual complete simulator suite: **11 passed, 0 failed, 0 skipped**
+(8 app-hosted XCTest + 3 XCUITest), verified against the final xcresult.
+The dedicated simulator was shut down afterward.
+
+- Added native UIKit unit test creates the actual bridge field and coordinator,
+  verifies label/identifier/hint, preferred-font adjustment, zero/partial/full
+  character-count accessibility value, editing-changed binding propagation,
+  enabled state and disabled-value text, visibility toggle, preservation of
+  actual synthetic content, and replacement binding ownership.
+- Added actual XCUITest queries the native SecureTextField/TextField role
+  transition, label, empty and filled character-count values, and explicit
+  unavailable value while working. It verifies the synthetic code is not
+  returned as the queried accessibility value, checks the named working element
+  and cancels the request. Both prior UI cases also passed unchanged in purpose
+  (the revealed value assertion now expects the count, not raw code).
+- The first UI run exposed a mismatch: a natively disabled UITextField still
+  appeared enabled via XCUI. An attempted explicit trait assignment caused
+  stale secure/plain role classification in the next run. That change was
+  reverted; the final implementation preserves native traits and verifies
+  explicit unavailable status in the value instead. Native isEnabled remains
+  checked in the hosted test; final XCUI isEnabled classification is not claimed.
+
+Local ignored evidence:
+`.build/AccessibilityVerifiedBuild.log`,
+`.build/AccessibilityVerifiedTests.log`,
+`.build/AuthFlow-AccessibilityVerifiedTests.xcresult`.
+Initial diagnostic iterations are also retained locally. Simulator logs include
+routine launch-metrics and runtime accessibility-bundle warnings; the final
+test result is successful, not a warning-free run.
+
+The actual tests query accessibility metadata and use normal UI automation,
+not VoiceOver. Focus requests, spoken announcements, large Dynamic Type
+layout, hardware keyboard/paste, iPad/physical device and accessibility
+certification remain unverified. No new archive or reviewed/replaced public
+screenshots were produced. No real accounts, credentials or network were used.

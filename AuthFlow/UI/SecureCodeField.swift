@@ -9,6 +9,11 @@ struct SecureCodeField: UIViewRepresentable {
     let enabled: Bool
 
     func makeUIView(context: Context) -> UITextField {
+        makeField(coordinator: context.coordinator)
+    }
+
+    // Also used by hosted tests to exercise the real UIKit construction path.
+    func makeField(coordinator: Coordinator) -> UITextField {
         let field = UITextField(frame: .zero)
         field.font = .preferredFont(forTextStyle: .body)
         field.adjustsFontForContentSizeCategory = true
@@ -25,12 +30,18 @@ struct SecureCodeField: UIViewRepresentable {
         ])
         field.accessibilityLabel = "Demo access code"
         field.accessibilityIdentifier = "accessCode"
-        field.addTarget(context.coordinator, action: #selector(Coordinator.changed(_:)), for: .editingChanged)
+        field.accessibilityHint = "Enter the six-digit synthetic access code."
+        field.addTarget(coordinator, action: #selector(Coordinator.changed(_:)), for: .editingChanged)
+        configure(field, coordinator: coordinator)
         return field
     }
 
     func updateUIView(_ field: UITextField, context: Context) {
-        context.coordinator.code = $code
+        configure(field, coordinator: context.coordinator)
+    }
+
+    func configure(_ field: UITextField, coordinator: Coordinator) {
+        coordinator.code = $code
         field.isEnabled = enabled
         if field.isSecureTextEntry == revealed {
             let text = field.text ?? ""
@@ -46,6 +57,17 @@ struct SecureCodeField: UIViewRepresentable {
             }
         }
         if field.text != code { field.text = code }
+        Self.updateAccessibilityValue(field)
+    }
+
+    // Keep the spoken value informative without returning the synthetic code
+    // itself, even when the explicit visual reveal is enabled. This is an AX
+    // presentation choice, not a data-protection boundary.
+    private static func updateAccessibilityValue(_ field: UITextField) {
+        let count = "\(field.text?.count ?? 0) of 6 characters entered"
+        // UIKit's native role must remain dynamic across secure-entry toggles.
+        // Explicit status text complements its enabled state without overriding traits.
+        field.accessibilityValue = field.isEnabled ? count : count + ". Unavailable while signing in."
     }
 
     func makeCoordinator() -> Coordinator { Coordinator(code: $code) }
@@ -53,6 +75,9 @@ struct SecureCodeField: UIViewRepresentable {
     @MainActor final class Coordinator: NSObject {
         var code: Binding<String>
         init(code: Binding<String>) { self.code = code }
-        @objc func changed(_ field: UITextField) { code.wrappedValue = field.text ?? "" }
+        @objc func changed(_ field: UITextField) {
+            code.wrappedValue = field.text ?? ""
+            SecureCodeField.updateAccessibilityValue(field)
+        }
     }
 }

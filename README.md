@@ -12,7 +12,7 @@ An intentionally local, synthetic sign-in experience built with Swift 6, SwiftUI
   <img src="Documentation/Screenshots/authenticated.png" width="225" alt="Authenticated synthetic identity and Sign out">
 </p>
 
-Actual iPhone simulator captures from the UI test suite. See also the [rejected-code state](Documentation/Screenshots/rejected.png).
+Actual historical iPhone simulator captures from the baseline UI test suite; the published images were not replaced during the accessibility update. See also the [rejected-code state](Documentation/Screenshots/rejected.png).
 
 ## Try the demo
 
@@ -30,13 +30,14 @@ Use only `example.test` addresses and synthetic codes. This demo does not create
 - **Ownership:** `AuthSession` is main-actor isolated. It revokes a request ID before asking its task to cancel. An eventual response can commit only if it still owns that ID.
 - **Dependency injection:** `AuthService` is a small `Sendable` protocol. The app uses `LocalDemoAuthService`; tests supply an actor-backed controllable fake that deliberately ignores cancellation.
 - **UIKit interoperability:** `SecureCodeField` wraps a real `UITextField` with `UIViewRepresentable`, platform secure entry, selection preservation on visibility toggles and a SwiftUI binding rather than duplicating password state.
+- **Accessibility:** the native secure field has an explicit label, hint and character-count accessibility value instead of the code itself; the working state and errors have meaningful text. Visual reveal still uses native UITextField behavior. Focus requests target error/success headings, and demo actions stack at accessibility text sizes.
 - **Privacy:** local in-memory input and session state; no account, analytics, network, persistence, real credentials or third-party dependencies. The built-in code is a public test fixture, **not a secret**.
 
 See [architecture decisions](Documentation/Architecture.md) for transitions, cancellation invariants and production exclusions.
 
 ## Verification
 
-**Verified:** 7 app-hosted unit tests and 2 UI tests passed on iPhone 18 Pro/iOS 27.0; unsigned generic iOS Release archive succeeded.
+**Verified:** the updated accessibility build and 8 app-hosted unit tests + 3 actual UI tests passed on iPhone 18 Pro/iOS 27.0. The prior unsigned generic iOS Release archive succeeded, but was not regenerated for this update. Accessibility queries and native UIKit properties were tested; actual VoiceOver navigation, focus announcements and accessibility-size layout remain manual checks.
 
 Run from the repository root using a compatible iPhone simulator installed in Xcode:
 
@@ -52,4 +53,4 @@ Adjust the simulator model and OS to your installed runtime. The test suite incl
 
 The generated project is checked in; `Scripts/generate_project.py` and `Scripts/generate_icon.py` reproduce its structure and original icon using Python's standard library. See [executed checks and limitations](Documentation/Verification.md).
 
-Created for demonstration by Vladislav Tugolukov. This is not a production authentication system or a shipped product.
+Vladislav Tugolukov — AI-assisted portfolio demonstration, locally verified. This is not a production authentication system or a shipped product.

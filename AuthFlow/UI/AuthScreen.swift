@@ -7,6 +7,10 @@ struct AuthScreen: View {
     @State private var revealed = false
     @FocusState private var emailFocused: Bool
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @AccessibilityFocusState(for: .voiceOver) private var accessibilityFocus: AccessibilityTarget?
+
+    private enum AccessibilityTarget: Hashable { case error, authenticated }
 
     private var ink: Color { colorScheme == .dark ? Color(red: 0.88, green: 0.91, blue: 0.88) : Color(red: 0.10, green: 0.19, blue: 0.16) }
     private var canvas: Color { colorScheme == .dark ? Color(red: 0.07, green: 0.12, blue: 0.10) : Color(red: 0.96, green: 0.97, blue: 0.93) }
@@ -35,7 +39,15 @@ struct AuthScreen: View {
         .background(canvas.ignoresSafeArea())
         .foregroundStyle(ink)
         .onChange(of: session.state) { _, state in
-            if case .authenticated = state { code = ""; revealed = false; emailFocused = false }
+            switch state {
+            case .authenticated:
+                code = ""; revealed = false; emailFocused = false
+                accessibilityFocus = .authenticated
+            case .signedOut(let message):
+                accessibilityFocus = message == nil ? nil : .error
+            case .working:
+                accessibilityFocus = nil
+            }
         }
     }
 
@@ -67,31 +79,38 @@ struct AuthScreen: View {
                     TextField("Demo email", text: $address, prompt: Text("alex@example.test").foregroundStyle(mutedInk))
                         .textInputAutocapitalization(.never).autocorrectionDisabled()
                         .keyboardType(.emailAddress).focused($emailFocused)
-                        .accessibilityLabel("Demo email").accessibilityIdentifier("demoEmail")
+                        .accessibilityLabel("Demo email").accessibilityHint("Use an example.test address.")
+                        .accessibilityIdentifier("demoEmail")
                         .disabled(isWorking).padding(14).background(canvas, in: RoundedRectangle(cornerRadius: 12))
                 }
                 VStack(alignment: .leading, spacing: 8) {
                     fieldLabel("Access code")
                     HStack(spacing: 8) {
                         SecureCodeField(code: $code, revealed: revealed, enabled: !isWorking)
+                            .disabled(isWorking)
                             .frame(minHeight: 28)
                         Button { revealed.toggle() } label: {
                             Image(systemName: revealed ? "eye.slash" : "eye").frame(minWidth: 44, minHeight: 44)
                         }.buttonStyle(.plain).disabled(isWorking)
                             .accessibilityLabel(revealed ? "Hide demo code" : "Show demo code")
+                            .accessibilityHint(revealed ? "Masks the code on screen." : "Reveals the code visually; the accessibility value remains the character count.")
                     }.padding(.leading, 14).padding(.trailing, 4).background(canvas, in: RoundedRectangle(cornerRadius: 12))
                 }
                 if let message {
                     Label(message, systemImage: "exclamationmark.circle")
                         .font(.subheadline).foregroundStyle(errorInk)
+                        .accessibilityLabel("Sign-in error: \(message)")
                         .accessibilityIdentifier("authError")
+                        .accessibilityFocused($accessibilityFocus, equals: .error)
                 }
                 if isWorking {
                     HStack(spacing: 10) {
-                        ProgressView().tint(.white)
+                        ProgressView().tint(.white).accessibilityHidden(true)
                         Text("Signing in…").font(.headline)
                     }.frame(maxWidth: .infinity).padding(14).foregroundStyle(.white)
                         .background(jade, in: RoundedRectangle(cornerRadius: 12))
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel("Signing in")
                         .accessibilityIdentifier("workingState")
                     Button("Cancel request", action: session.cancel)
                         .font(.headline).frame(maxWidth: .infinity, minHeight: 44)
@@ -101,7 +120,7 @@ struct AuthScreen: View {
                         emailFocused = false
                         session.submit(address: address, code: code)
                     } label: {
-                        HStack { Spacer(); Text(message == nil ? "Sign in" : "Retry sign-in").font(.headline); Image(systemName: "arrow.right"); Spacer() }
+                        HStack { Spacer(); Text(message == nil ? "Sign in" : "Retry sign-in").font(.headline); Image(systemName: "arrow.right").accessibilityHidden(true); Spacer() }
                     }.buttonStyle(PrimaryButtonStyle(tint: jade)).accessibilityIdentifier("signIn")
                 }
             }.padding(20).background(panel, in: RoundedRectangle(cornerRadius: 22))
@@ -109,7 +128,10 @@ struct AuthScreen: View {
                 Label("Try it yourself", systemImage: "sparkle.magnifyingglass").font(.headline)
                 Text("Only example.test addresses work. Use a demo identity to explore success, rejection, and cancellation.")
                     .font(.footnote).foregroundStyle(mutedInk)
-                HStack(spacing: 10) {
+                let actionLayout = dynamicTypeSize.isAccessibilitySize
+                    ? AnyLayout(VStackLayout(alignment: .leading, spacing: 10))
+                    : AnyLayout(HStackLayout(spacing: 10))
+                actionLayout {
                     Button { fill(code: "482619") } label: { Text("Fill demo").frame(minHeight: 36) }
                         .buttonStyle(.bordered).tint(jade).accessibilityIdentifier("fillDemo")
                     Button { fill(code: "000000") } label: { Text("Fill rejected").frame(minHeight: 36) }
@@ -126,6 +148,7 @@ struct AuthScreen: View {
             Image(systemName: "checkmark.seal.fill").font(.system(size: 48)).foregroundStyle(jade).accessibilityHidden(true)
             Text("You're signed in.").font(.system(.largeTitle, design: .serif, weight: .bold))
                 .accessibilityAddTraits(.isHeader).accessibilityIdentifier("authenticatedHeading")
+                .accessibilityFocused($accessibilityFocus, equals: .authenticated)
             Text("This identity exists only in memory. No token or account was created.")
                 .font(.subheadline).foregroundStyle(mutedInk)
             VStack(alignment: .leading, spacing: 8) {

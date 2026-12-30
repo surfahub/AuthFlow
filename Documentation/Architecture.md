@@ -44,6 +44,34 @@ Deterministic tests wait until each invocation has registered its continuation, 
 
 Keep one platform text-input boundary. The UIKit field implements native secure-text entry and keyboard behavior; SwiftUI owns current input through the binding. The coordinator forwards editing-changed events. The update method applies external state and secure visibility, preserving the caret selection when the field toggles. The rest of the screen is SwiftUI. This is an example of selective interoperation, not a wholesale UIKit rewrite or a manual bullet-masking algorithm.
 
-## 4. Scope and tradeoffs
+## 4. Accessibility and secure-input presentation
+
+The native UITextField has a stable identifier/label and a synthetic-code hint.
+Its explicit accessibility value reports how many characters are entered,
+including when visual reveal is enabled; when working it additionally states
+that the field is unavailable. The coordinator updates that value for UIKit
+editing-changed events and SwiftUI updates. The actual input and selection
+remain native. Visual reveal is intentional and does not turn this demo into
+a security boundary: native editing or other platform text APIs may still
+access the visually revealed text. The count does not claim cryptographic
+erasure or production credential protection.
+
+The bridge applies UIKit isEnabled and SwiftUI disabled environment, without
+overriding UIKit's dynamic native accessibility traits. During testing,
+manually assigning these traits made the secure/plain XCUI role stale; this
+approach was abandoned. The disabled state is verified against native UIKit
+properties, while the app's non-sensitive value explicitly communicates
+unavailability in the accessibility tree. No promise is made about XCUI's
+separate isEnabled classification.
+
+The SwiftUI screen gives errors a descriptive label, combines the working
+state into a single named element, hides decorative icons, and requests
+VoiceOver focus on errors and the authenticated heading. Accessibility text
+sizes use vertically arranged demo actions; the UIKit field uses the preferred
+body font and content-size adjustment. Actual VoiceOver focus behavior,
+spoken output, full keyboard interaction and large-text visual checks remain
+manual verification tasks.
+
+## 5. Scope and tradeoffs
 
 An actual auth adapter would require a verified identity provider, secure transport, backend policy, token refresh/storage and revocation, error mapping, threat modeling, rate-limiting and production telemetry. Those are intentionally out of scope. A `DemoProfile` holds only the sample address, and is not an authorization credential. No secure token storage, account management, analytics, real authentication, server or networking is present. Local UI state is cleared on session transitions; the code does not claim cryptographic erasure of Swift strings. The app is a portfolio exercise, not an auth provider or real security product.
