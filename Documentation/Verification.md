@@ -83,3 +83,37 @@ not VoiceOver. Focus requests, spoken announcements, large Dynamic Type
 layout, hardware keyboard/paste, iPad/physical device and accessibility
 certification remain unverified. No new archive or reviewed/replaced public
 screenshots were produced. No real accounts, credentials or network were used.
+
+
+## Optional synthetic Keychain lab — December 30, 2026
+
+Verified all 23 local tracked blobs against published baseline
+ceb272f16997dfc8afcf97d0c75718425d98cb93 before editing; the seven prior
+published accessibility edits remained intact. Xcode 27.0, Apple Swift 6.4,
+iPhone 18 Pro/iOS 27.0, one headless simulator, low-priority jobs=2.
+No signing, access-group entitlement, sync or system-setting change.
+
+- Debug generic arm64 iOS simulator build-for-testing succeeded.
+- Complete actual suite: **13 passed, 0 failed, 1 skipped** (9 hosted unit
+  tests passed, 4 actual XCUITest passed, one real integration skip),
+  confirmed from xcresulttool.
+- A fake in-memory MarkerStorage verifies serialized MarkerVault CRUD, explicit
+  duplicate/missing errors and fixed marker values, including mapping of
+  Security status codes. It is not a Keychain substitute or production fallback.
+- The new UI case opens the lab, checks its initial no-operation status and
+  four explicit controls, and closes it without pressing any storage action.
+  Existing auth/session/accessibility cases also passed.
+- The actual simulator-only integration test attempted SecItemAdd for a unique
+  synthetic service/account. It received **OSStatus -34018 (errSecMissingEntitlement)**
+  in the unsigned simulator build and explicitly skipped before any successful
+  insertion. No actual read/update/delete or cleanup of a created item was
+  needed or verified. The test code includes a deferred exact-item cleanup and
+  absent-item assertion for environments in which creation succeeds. We did not
+  add entitlements, change signing, circumvent restrictions or access host
+  Keychain. Real Security.framework CRUD remains unverified.
+
+Ignored evidence: `.build/KeychainBuild.log`, `.build/KeychainTests.log`,
+`.build/AuthFlow-KeychainTests.xcresult`. The simulator was shut down and
+verified no booted simulators. No physical-device lock protection, persistence
+across app restart/uninstall, biometric behavior, real credentials, external
+authentication, new archive or reviewed/replaced public screenshots were tested.

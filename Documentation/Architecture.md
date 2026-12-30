@@ -72,6 +72,31 @@ body font and content-size adjustment. Actual VoiceOver focus behavior,
 spoken output, full keyboard interaction and large-text visual checks remain
 manual verification tasks.
 
-## 5. Scope and tradeoffs
+## 5. Optional Keychain storage exercise
 
-An actual auth adapter would require a verified identity provider, secure transport, backend policy, token refresh/storage and revocation, error mapping, threat modeling, rate-limiting and production telemetry. Those are intentionally out of scope. A `DemoProfile` holds only the sample address, and is not an authorization credential. No secure token storage, account management, analytics, real authentication, server or networking is present. Local UI state is cleared on session transitions; the code does not claim cryptographic erasure of Swift strings. The app is a portfolio exercise, not an auth provider or real security product.
+The Keychain lab is independent of authentication. Opening or closing the sheet,
+launching the app, signing in and signing out perform no Keychain operation.
+Only an explicit button calls MarkerVault, an actor that serializes synchronous
+Security.framework requests off the main actor. The UI disables its operation
+buttons during a request.
+
+The app uses one fixed generic-password-class item, with service
+`com.surfahub.authflow.sample-marker.v1` and account `synthetic-marker`.
+Only the fixed fictional Sample A and Sample B values are supported; neither is
+a password, demo access code, profile, token or session. Each query contains the
+exact service, account, class and nonsynchronizable flag. Create uses
+WhenUnlockedThisDeviceOnly; update replaces only the marker data, not the
+item identity. Read matches one item and accepts only known marker values.
+Duplicate and missing-item errors are explicit; there is no implicit upsert,
+enumeration, wildcard query, shared access group, cloud sync, or biometric
+policy. Delete targets the exact item. No custom entitlements are added.
+
+The sample can persist beyond the app process until explicitly removed;
+sign-out has no effect on it, and no marker can create or restore a session.
+Device-lock, backup, uninstall/reinstall, and physical-device protection
+behavior are not asserted by simulator tests. A signed device build would
+require normal application signing and validation.
+
+## 6. Scope and tradeoffs
+
+An actual auth adapter would require a verified identity provider, secure transport, backend policy, token refresh/storage and revocation, error mapping, threat modeling, rate-limiting and production telemetry. Those are intentionally out of scope. A `DemoProfile` holds only the sample address, and is not an authorization credential. No secure token storage, account management, analytics, real authentication, server or networking is present. The optional marker lab is not token storage. Local UI state is cleared on session transitions; the code does not claim cryptographic erasure of Swift strings. The app is a portfolio exercise, not an auth provider or real security product.

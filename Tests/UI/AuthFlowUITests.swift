@@ -70,6 +70,23 @@ final class AuthFlowUITests: XCTestCase {
         XCTAssertTrue(app.buttons["signIn"].waitForExistence(timeout: 3))
     }
 
+    func testOpeningKeychainLabDoesNotPerformStorageAction() {
+        let app = XCUIApplication(); app.launch()
+        let lab = app.buttons["keychainLab"]
+        if !lab.isHittable { app.swipeUp() }
+        lab.tap()
+        XCTAssertTrue(app.staticTexts["markerStatus"].waitForExistence(timeout: 3))
+        XCTAssertTrue(app.staticTexts["markerStatus"].label.contains("No marker has been read or written"))
+        XCTAssertTrue(app.buttons["Create sample"].exists)
+        XCTAssertTrue(app.buttons["Read sample"].exists)
+        XCTAssertTrue(app.buttons["Update to sample B"].exists)
+        XCTAssertTrue(app.buttons["Remove sample"].exists)
+        app.buttons["Done"].tap()
+        XCTAssertTrue(app.buttons["keychainLab"].exists)
+        // No real Keychain action in this UI case. The hosted integration test
+        // uses an isolated synthetic service/account and explicitly cleans it.
+    }
+
     private func capture(_ app: XCUIApplication, _ name: String) {
         let attachment = XCTAttachment(screenshot: app.screenshot())
         attachment.name = name

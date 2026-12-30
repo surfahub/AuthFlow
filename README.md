@@ -24,6 +24,12 @@ Open `AuthFlow.xcodeproj` in Xcode with Swift 6 support (verified with Xcode 27.
 
 Use only `example.test` addresses and synthetic codes. This demo does not create an account, store credentials, issue tokens, or connect to an authentication provider.
 
+Optional: open **Keychain lab** at the bottom of the screen. Choose Create sample,
+Read sample, Update to sample B, or Remove sample. No action runs just by
+opening the sheet. The lab stores only a fixed fictional marker, not the demo
+email, access code, profile, token or session state. Remove sample explicitly
+to delete it; it is independent of signing in or out.
+
 ## Design and engineering
 
 - **Explicit state:** `signedOut(message:)`, `working(requestID:)`, `authenticated(profile:)`. The root SwiftUI view is derived from the session state, not a separate navigation flag.
@@ -31,13 +37,23 @@ Use only `example.test` addresses and synthetic codes. This demo does not create
 - **Dependency injection:** `AuthService` is a small `Sendable` protocol. The app uses `LocalDemoAuthService`; tests supply an actor-backed controllable fake that deliberately ignores cancellation.
 - **UIKit interoperability:** `SecureCodeField` wraps a real `UITextField` with `UIViewRepresentable`, platform secure entry, selection preservation on visibility toggles and a SwiftUI binding rather than duplicating password state.
 - **Accessibility:** the native secure field has an explicit label, hint and character-count accessibility value instead of the code itself; the working state and errors have meaningful text. Visual reveal still uses native UITextField behavior. Focus requests target error/success headings, and demo actions stack at accessibility text sizes.
-- **Privacy:** local in-memory input and session state; no account, analytics, network, persistence, real credentials or third-party dependencies. The built-in code is a public test fixture, **not a secret**.
+- **Keychain interoperation:** explicit Security.framework create/read/update/delete for one app-owned, device-only nonsynchronizable synthetic marker, serialized off the main actor and separate from AuthSession.
+- **Privacy:** local in-memory authentication input and session state; no account, analytics, network, persistent auth state, real credentials or third-party dependencies. Only the optional synthetic Keychain marker can persist. The built-in code is a public test fixture, **not a secret**.
 
 See [architecture decisions](Documentation/Architecture.md) for transitions, cancellation invariants and production exclusions.
 
 ## Verification
 
-**Verified:** the updated accessibility build and 8 app-hosted unit tests + 3 actual UI tests passed on iPhone 18 Pro/iOS 27.0. The prior unsigned generic iOS Release archive succeeded, but was not regenerated for this update. Accessibility queries and native UIKit properties were tested; actual VoiceOver navigation, focus announcements and accessibility-size layout remain manual checks.
+**Verified:** updated Debug build and 13 tests passed (9 hosted unit tests,
+4 actual UI tests), with 1 explicitly skipped real-Keychain integration test,
+on iPhone 18 Pro/iOS 27.0. The fake marker CRUD/state mapping and lab-opening UI
+were exercised. The simulator rejected the isolated Keychain create with
+OSStatus -34018 (missing entitlement); actual Security.framework CRUD is
+**not verified**. No entitlement workaround, host-Keychain access, or physical
+device test was attempted. A normally signed iOS installation is needed for
+further integration testing. The prior unsigned generic Release archive was
+not regenerated. VoiceOver navigation, focus announcements and accessibility-size
+layout remain manual checks.
 
 Run from the repository root using a compatible iPhone simulator installed in Xcode:
 

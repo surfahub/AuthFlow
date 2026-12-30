@@ -24,7 +24,7 @@ def configs(name, settings):
         refs.append(obj(name+cfg, isa='XCBuildConfiguration', name=cfg, buildSettings=s))
     return obj(name+' configurations', isa='XCConfigurationList', buildConfigurations=refs, defaultConfigurationName='Release', defaultConfigurationIsVisible=0)
 
-sources = [fileref(path, 'sourcecode.swift') for path in ['AuthFlow/AuthFlowApp.swift', 'AuthFlow/Core/AuthDomain.swift','AuthFlow/Core/AuthSession.swift','AuthFlow/UI/AuthScreen.swift','AuthFlow/UI/SecureCodeField.swift']]
+sources = [fileref(path, 'sourcecode.swift') for path in ['AuthFlow/AuthFlowApp.swift', 'AuthFlow/Core/AuthDomain.swift','AuthFlow/Core/AuthSession.swift','AuthFlow/UI/AuthScreen.swift','AuthFlow/UI/SecureCodeField.swift','AuthFlow/Core/KeychainDemo.swift','AuthFlow/UI/KeychainDemoView.swift']]
 resources = [fileref('AuthFlow/Resources/Assets.xcassets','folder.assetcatalog'), fileref('AuthFlow/Resources/PrivacyInfo.xcprivacy', 'text.xml')]
 unit = fileref('Tests/Unit/AuthSessionTests.swift','sourcecode.swift')
 ui = fileref('Tests/UI/AuthFlowUITests.swift','sourcecode.swift')

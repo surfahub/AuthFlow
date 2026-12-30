@@ -35,6 +35,18 @@
 			"sourceTree" = "<group>";
 			"lastKnownFileType" = "sourcecode.swift";
 		};
+		"F0C5968182175C4C4B614F5F" = {
+			"isa" = "PBXFileReference";
+			"path" = "AuthFlow/Core/KeychainDemo.swift";
+			"sourceTree" = "<group>";
+			"lastKnownFileType" = "sourcecode.swift";
+		};
+		"C37974F31929583B8067B522" = {
+			"isa" = "PBXFileReference";
+			"path" = "AuthFlow/UI/KeychainDemoView.swift";
+			"sourceTree" = "<group>";
+			"lastKnownFileType" = "sourcecode.swift";
+		};
 		"E878FE04FA251F3C28F3D931" = {
 			"isa" = "PBXFileReference";
 			"path" = "AuthFlow/Resources/Assets.xcassets";
@@ -86,6 +98,14 @@
 			"isa" = "PBXBuildFile";
 			"fileRef" = "844719344F643477543201A9";
 		};
+		"3A68DAA10F0CA989B2A9A8C9" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "F0C5968182175C4C4B614F5F";
+		};
+		"B409767B93971CC5602A4DFE" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "C37974F31929583B8067B522";
+		};
 		"E3DF5B900D11FAC2722B7971" = {
 			"isa" = "PBXSourcesBuildPhase";
 			"buildActionMask" = 2147483647;
@@ -95,6 +115,8 @@
 				"F1DA4BC0B935BA8ECFFE84F6",
 				"E1F8903E098EAE5CBF0E482F",
 				"23C3674DCB9C84C2E974E8EC",
+				"3A68DAA10F0CA989B2A9A8C9",
+				"B409767B93971CC5602A4DFE",
 			);
 			"runOnlyForDeploymentPostprocessing" = 0;
 		};
@@ -485,6 +507,8 @@
 				"E082C09B0522868EBBCE0DEE",
 				"F89D6C8021E3829876476B48",
 				"844719344F643477543201A9",
+				"F0C5968182175C4C4B614F5F",
+				"C37974F31929583B8067B522",
 				"E878FE04FA251F3C28F3D931",
 				"E75F8DB772AAEE406BDCB076",
 				"FE94A10042C02DA9316687F5",

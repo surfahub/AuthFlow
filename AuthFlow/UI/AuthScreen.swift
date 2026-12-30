@@ -5,6 +5,7 @@ struct AuthScreen: View {
     @State private var address = ""
     @State private var code = ""
     @State private var revealed = false
+    @State private var showingKeychainLab = false
     @FocusState private var emailFocused: Bool
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -30,11 +31,18 @@ struct AuthScreen: View {
                 case .working: login(message: nil)
                 }
                 footer
+                Button { showingKeychainLab = true } label: {
+                    Label("Keychain lab", systemImage: "key")
+                }
+                .font(.subheadline)
+                .frame(minHeight: 44)
+                .accessibilityIdentifier("keychainLab")
             }
             .frame(maxWidth: 480, alignment: .leading)
             .padding(24)
             .frame(maxWidth: .infinity, alignment: .center)
         }
+        .sheet(isPresented: $showingKeychainLab) { KeychainDemoView() }
         .scrollDismissesKeyboard(.interactively)
         .background(canvas.ignoresSafeArea())
         .foregroundStyle(ink)

@@ -1,6 +1,7 @@
 import XCTest
 import SwiftUI
 import UIKit
+import Security
 @testable import AuthFlow
 
 /// Intentionally ignores task cancellation. Tests decide exactly when each request
@@ -32,8 +33,94 @@ private actor ControlledAuthService: AuthService {
     }
 }
 
+private struct MemoryMarkerStorage: MarkerStorage {
+    var value: DemoMarker?
+    mutating func create(_ marker: DemoMarker) throws {
+        guard value == nil else { throw MarkerStorageError.duplicate }
+        value = marker
+    }
+    func read() throws -> DemoMarker? { value }
+    mutating func update(_ marker: DemoMarker) throws {
+        guard value != nil else { throw MarkerStorageError.missing }
+        value = marker
+    }
+    mutating func delete() throws {
+        guard value != nil else { throw MarkerStorageError.missing }
+        value = nil
+    }
+}
+
 @MainActor
 final class AuthSessionTests: XCTestCase {
+    func testMarkerVaultExplicitOperationsAndFailureMapping() async throws {
+        let vault = MarkerVault(storage: MemoryMarkerStorage())
+        var result = try await vault.perform(.read)
+        XCTAssertEqual(result, .read(nil))
+        do {
+            _ = try await vault.perform(.update)
+            XCTFail("Missing marker must not be silently created")
+        } catch { XCTAssertEqual(error as? MarkerStorageError, .missing) }
+        result = try await vault.perform(.create)
+        XCTAssertEqual(result, .created)
+        do {
+            _ = try await vault.perform(.create)
+            XCTFail("Duplicate marker must not replace the original")
+        } catch { XCTAssertEqual(error as? MarkerStorageError, .duplicate) }
+        result = try await vault.perform(.read)
+        XCTAssertEqual(result, .read(.initial))
+        result = try await vault.perform(.update)
+        XCTAssertEqual(result, .updated)
+        result = try await vault.perform(.read)
+        XCTAssertEqual(result, .read(.revised))
+        result = try await vault.perform(.delete)
+        XCTAssertEqual(result, .deleted)
+        result = try await vault.perform(.read)
+        XCTAssertEqual(result, .read(nil))
+        XCTAssertThrowsError(try MarkerStorageError.check(errSecDuplicateItem)) {
+            XCTAssertEqual($0 as? MarkerStorageError, .duplicate)
+        }
+        XCTAssertThrowsError(try MarkerStorageError.check(errSecMissingEntitlement)) {
+            XCTAssertEqual($0 as? MarkerStorageError, .status(errSecMissingEntitlement))
+        }
+    }
+
+    func testRealSimulatorKeychainExactSyntheticRecordCRUDAndCleanup() throws {
+        #if targetEnvironment(simulator) && os(iOS)
+        let store = SecurityMarkerStorage(
+            service: "com.surfahub.authflow.synthetic-test.\(UUID())",
+            account: "marker-\(UUID())")
+        // Do not query any existing application marker or user record.
+        do { try store.create(.initial) }
+        catch let error as MarkerStorageError {
+            if case .status(let status) = error,
+               status == errSecMissingEntitlement || status == errSecNotAvailable {
+                throw XCTSkip("Simulator Keychain unavailable: OSStatus \(status)")
+            }
+            throw error
+        }
+        defer {
+            do {
+                if try store.read() != nil { try store.delete() }
+                XCTAssertNil(try store.read(), "Exact test item must be absent after cleanup")
+            } catch { XCTFail("Could not clean up exact synthetic test item: \(error)") }
+        }
+        XCTAssertEqual(try store.read(), .initial)
+        XCTAssertThrowsError(try store.create(.revised)) {
+            XCTAssertEqual($0 as? MarkerStorageError, .duplicate)
+        }
+        XCTAssertEqual(try store.read(), .initial)
+        try store.update(.revised)
+        XCTAssertEqual(try store.read(), .revised)
+        try store.delete()
+        XCTAssertNil(try store.read())
+        XCTAssertThrowsError(try store.update(.initial)) {
+            XCTAssertEqual($0 as? MarkerStorageError, .missing)
+        }
+        #else
+        throw XCTSkip("Real Keychain integration is intentionally simulator-only")
+        #endif
+    }
+
     func testNativeSecureFieldAccessibilityAndCoordinatorNeverExposeCodeAsValue() {
         var code = ""
         let binding = Binding(get: { code }, set: { code = $0 })
